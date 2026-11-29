@@ -20,4 +20,8 @@ export class HomePage {
         await this.searchBox.fill(term);
         await this.searchButton.click();
     }
+
+    async clickProduct(term: string){
+        return this.page.getByRole('img', { name: term}).click();
+    }
 }

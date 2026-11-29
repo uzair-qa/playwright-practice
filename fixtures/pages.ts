@@ -1,9 +1,11 @@
 import { test as base } from '@playwright/test';
 import { HomePage } from '../pages/home-page';
 import { ProductPage } from '../pages/product-page';
+import { SearchResultPage } from '../pages/search-results-page';
+import { Header } from '../pages/header';
 
 
-export const test = base.extend<{ homePage: HomePage; productPage: ProductPage }>({
+export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; searchResultPage: SearchResultPage; headerPage: Header }>({
 
     homePage: async ({ page }, use) => {
         const homePage = new HomePage(page);
@@ -13,6 +15,16 @@ export const test = base.extend<{ homePage: HomePage; productPage: ProductPage }
     productPage: async ({ page }, use) => {
         const productPage = new ProductPage(page);
         await use(productPage);
+    },
+
+    searchResultPage:  async({ page }, use) => {
+        const searchResultsPage = new SearchResultPage(page);
+        await use(searchResultsPage);
+    },
+
+    headerPage: async({ page }, use) => {
+        const headerPage = new Header(page);
+        await use(headerPage);
     }
 
 });
