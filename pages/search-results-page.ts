@@ -1,5 +1,4 @@
 import { Locator, Page } from '@playwright/test';
-import { searchData } from '../data/products';
 
 
 export class SearchResultPage {

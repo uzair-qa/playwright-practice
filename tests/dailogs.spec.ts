@@ -1,7 +1,7 @@
 import {expect, test} from '@playwright/test'
 
 
-test('JS confirm: Successfully clicked', async({ page }) => {
+test('JS alert: OK shows success message', async({ page }) => {
     await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
     page.once('dialog', async dialog => {
         console.log(dialog.message());
@@ -23,7 +23,7 @@ test('JS confirm: Cancel shows', async({ page }) => {
     await expect(page.locator('#result')).toHaveText('You clicked: Cancel');
 })
 
-test('JS alert: OK shows success message', async({ page }) => {
+test('JS prompt: typed text is shown', async({ page }) => {
     await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
     page.once('dialog', async dialog => {
         console.log(dialog.message());
