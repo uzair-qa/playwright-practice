@@ -22,6 +22,6 @@ export class HomePage {
     }
 
     async clickProduct(name: string){
-        return await this.page.getByRole('img', { name: name}).click();
+        await this.page.getByRole('img', { name: name}).click();
     }
 }
