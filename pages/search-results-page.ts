@@ -13,4 +13,7 @@ export class SearchResultPage {
         return this.page.getByRole('heading', { name: `Searched for: ${term}` });
     }
 
+    searchProduct(product: string): Locator {
+        return this.page.getByRole('heading', { name: `${product}` });
+    }
 }

@@ -3,9 +3,10 @@ import { HomePage } from '../pages/home-page';
 import { ProductPage } from '../pages/product-page';
 import { SearchResultPage } from '../pages/search-results-page';
 import { Header } from '../pages/header';
+import { ContactPage } from '../pages/contact-page';
 
 
-export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; searchResultPage: SearchResultPage; headerPage: Header }>({
+export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; searchResultPage: SearchResultPage; headerPage: Header; contactPage: ContactPage }>({
 
     homePage: async ({ page }, use) => {
         const homePage = new HomePage(page);
@@ -25,6 +26,11 @@ export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; 
     headerPage: async({ page }, use) => {
         const headerPage = new Header(page);
         await use(headerPage);
+    },
+
+    contactPage: async({ page }, use) => {
+        const contactPage = new ContactPage(page);
+        await use(contactPage);
     }
 
 });
