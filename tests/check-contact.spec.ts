@@ -1,3 +1,4 @@
+import { request } from '@playwright/test';
 import { expect, test } from '../fixtures/pages';
 
 test.beforeEach('Setup', async ({ page, homePage, headerPage, contactPage }) => {
