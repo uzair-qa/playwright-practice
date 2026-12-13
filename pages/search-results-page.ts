@@ -18,6 +18,6 @@ export class SearchResultPage {
     }
 
     searchProduct(product: string): Locator {
-        return this.page.getByRole('heading', { name: `${product}` });
+        return this.page.getByRole('heading', { name: product, exact: true });
     }
 }
