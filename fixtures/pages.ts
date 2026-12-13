@@ -4,9 +4,11 @@ import { ProductPage } from '../pages/product-page';
 import { SearchResultPage } from '../pages/search-results-page';
 import { Header } from '../pages/header';
 import { ContactPage } from '../pages/contact-page';
+import { LoginPage } from '../pages/login-page';
+import { AccountPage } from '../pages/account-page';
 
 
-export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; searchResultPage: SearchResultPage; headerPage: Header; contactPage: ContactPage }>({
+export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; searchResultPage: SearchResultPage; headerPage: Header; contactPage: ContactPage; loginPage: LoginPage; accountPage: AccountPage }>({
 
     homePage: async ({ page }, use) => {
         const homePage = new HomePage(page);
@@ -31,6 +33,16 @@ export const test = base.extend<{ homePage: HomePage; productPage: ProductPage; 
     contactPage: async({ page }, use) => {
         const contactPage = new ContactPage(page);
         await use(contactPage);
+    },
+
+    loginPage: async({ page }, use) => {
+        const loginPage = new LoginPage(page);
+        await use(loginPage);
+    },
+
+    accountPage: async({ page }, use) => {
+        const accountPage = new AccountPage(page);
+        await use(accountPage);
     }
 
 });
