@@ -4,8 +4,8 @@ import {expect, test} from '@playwright/test'
 test('JS alert: OK shows success message', async({ page }) => {
     await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
     page.once('dialog', async dialog => {
-        console.log(dialog.message());
-        console.log(dialog.type());
+        expect(dialog.message()).toBe('I am a JS Alert');
+        expect(dialog.type()).toBe('alert');
         await dialog.accept();
     });
     await page.getByRole('button', { name: 'Click for JS Alert' }).click();
@@ -15,8 +15,8 @@ test('JS alert: OK shows success message', async({ page }) => {
 test('JS confirm: Cancel shows', async({ page }) => {
     await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
     page.once('dialog', async dialog => {
-        console.log(dialog.message());
-        console.log(dialog.type());
+        expect(dialog.message()).toBe('I am a JS Confirm');
+        expect(dialog.type()).toBe('confirm');
         await dialog.dismiss();
     })
     await page.getByRole('button', { name: 'Click for JS Confirm' }).click();
@@ -26,8 +26,8 @@ test('JS confirm: Cancel shows', async({ page }) => {
 test('JS prompt: typed text is shown', async({ page }) => {
     await page.goto('https://the-internet.herokuapp.com/javascript_alerts');
     page.once('dialog', async dialog => {
-        console.log(dialog.message());
-        console.log(dialog.type());
+        expect(dialog.message()).toBe('I am a JS prompt');
+        expect(dialog.type()).toBe('prompt');
         await dialog.accept('test');
     })
     await page.getByRole('button', { name: 'Click for JS Prompt' }).click();
