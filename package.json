@@ -1,9 +1,14 @@
 {
   "name": "playwright-practice",
   "version": "1.0.0",
-  "description": "",
+  "description": "Playwright + TypeScript UI and API test framework (POM + fixtures) for practicesoftwaretesting.com",
   "main": "index.js",
-  "scripts": {},
+  "scripts": {
+    "test": "playwright test",
+    "test:smoke": "playwright test --grep @smoke",
+    "test:chromium": "playwright test --project=chromium",
+    "lint": "eslint ."
+  },
   "keywords": [],
   "type": "commonjs",
   "devDependencies": {
