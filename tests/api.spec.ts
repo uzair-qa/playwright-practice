@@ -1,7 +1,7 @@
 import { test, expect } from '../fixtures/pages';
 
 test('API: Validate response of Pliers', async({ request }) => {
-    const response = await request.get('https://api.practicesoftwaretesting.com/products/search?q=pliers');
+    const response = await request.get(`${process.env.API_URL}/products/search?q=pliers`);
     expect(response.status()).toBe(200);
 
     const body = await response.json();
@@ -9,7 +9,7 @@ test('API: Validate response of Pliers', async({ request }) => {
 })
 
 test('Hammer test', async({ request, homePage, searchResultPage }) => {
-    const response = await request.get('https://api.practicesoftwaretesting.com/products/search?q=hammer');
+    const response = await request.get(`${process.env.API_URL}/products/search?q=hammer`);
     expect(response.status()).toBe(200);
 
     const body = await response.json();
