@@ -17,7 +17,7 @@ export class LoginPage {
     }
 
     async gotoLoginPage(){
-        await this.page.goto('https://practicesoftwaretesting.com/auth/login');
+        await this.page.goto('/auth/login');
     }
 
     async login(usernameTxt: string, passwordTxt: string){
