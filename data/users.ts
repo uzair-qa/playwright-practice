@@ -5,7 +5,7 @@ export const credentials = {
     },
 
     invalid: {
-        username: 'customer2@practicesoftwaretesting.com',
+        username: 'nosuchuser@practicesoftwaretesting.com',
         password: 'welcome010'
     }
 }
