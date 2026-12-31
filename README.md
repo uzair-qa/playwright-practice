@@ -17,6 +17,20 @@ models/     Small TypeScript classes used in tests
 tests/      Spec files
 ```
 
+## Environment setup
+Settings are read from a `.env.<name>` file. These files are not committed, so create one after cloning:
+
+```bash
+cp .env.example .env.prod
+```
+
+Tests run on `prod` by default. To use another environment, create its file (for example `.env.bugs`) with its own `BASE_URL` and `API_URL`, then set `TEST_ENV`:
+
+```bash
+npx playwright test                  # uses .env.prod
+TEST_ENV=bugs npx playwright test    # uses .env.bugs (Bash)
+```
+
 ## How to run
 ```bash
 npm install
@@ -43,12 +57,11 @@ npx playwright show-report
 - **Custom fixtures instead of `new Page()` in every test:** tests ask for `homePage` or `searchResultPage` and get a ready object, with less setup repeated in each test.
 - **Web-first assertions only** (`toBeVisible`, `toHaveText`, `toHaveCount`): they auto-retry, so there is no `waitForTimeout`.
 - **ESLint `no-floating-promises`:** a missing `await` fails the lint instead of causing a false pass.
-- **`baseURL` in config:** tests use `goto('/')`, so switching environments is a one-line change.
+- **`baseURL` from the environment file:** tests use `goto('/')`, so switching environments means changing `TEST_ENV`, not the tests.
 
 ## Known issues
 - `tests/api.spec.ts > Hammer test` is flaky because of the demo site: its UI search sometimes returns "0 products found", and the API is sometimes unreachable. This was confirmed with the error-context snapshot and with a `--workers=1` rerun, so it is not a locator or parallel-run issue. It's kept visible rather than hidden with retries.
 
 ## Next steps
 - GitHub Actions CI (smoke on pull request, nightly full run)
-- Environment variables for multiple environments
 - Login reuse with `storageState`
