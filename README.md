@@ -47,6 +47,7 @@ npx playwright show-report
 - **UI:** search, cart, product page, contact page, category filters, sorting
 - **API:** `request` fixture, status + response body checks
 - **Hybrid:** get data from the API, then verify it in the UI
+- **Login reuse:** a `setup` project logs in once and saves the session with `storageState`; tests that need a logged-in user load it
 - **Network mocking:** `page.route` with fake responses
 - **Browser features:** dialogs (alert/confirm/prompt), iframes, new tabs, file upload
 - **Data-driven tests:** one test body run over a data set
@@ -64,4 +65,3 @@ npx playwright show-report
 
 ## Next steps
 - GitHub Actions CI (smoke on pull request, nightly full run)
-- Login reuse with `storageState`
