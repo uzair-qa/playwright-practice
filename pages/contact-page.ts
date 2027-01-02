@@ -13,6 +13,8 @@ export class ContactPage{
 
     readonly sendButton: Locator;
     readonly alertFirstName: Locator;
+    readonly alertWrongEmail: Locator;
+    readonly alertMessage: Locator;
 
     readonly successMessage: Locator;
 
@@ -29,18 +31,9 @@ export class ContactPage{
 
         this.sendButton = this.page.getByRole('button', { name: 'Send' });
         this.alertFirstName = this.page.getByText('First name is required');
+        this.alertWrongEmail = this.page.getByText('Email format is invalid');
+        this.alertMessage = this.page.getByText('Message must be minimal 50 characters');
         this.successMessage = this.page.locator('.alert');
-    }
-
-    //==============Utils========================================//
-
-    //Generate message with minimum required characters
-    private generateMessage() : string {
-        let message = '';
-        for(let i=0; i<50; i++){
-            message += 'A';
-        }
-        return message;
     }
 
     //=============================================================
@@ -53,12 +46,12 @@ export class ContactPage{
         await this.page.waitForURL(/contact/);
     }
 
-    async fillform(firstName: string, lastName: string, email: string){
+    async fillform(firstName: string, lastName: string, email: string, message: string){
         await this.firstNameTxt.fill(firstName);
         await this.lastNameTxt.fill(lastName);
         await this.emailAddressTxt.fill(email);
         await this.subjectDropDown.selectOption('Webmaster');
-        await this.messageTxt.fill(this.generateMessage());
+        await this.messageTxt.fill(message);
     }
 
 }
