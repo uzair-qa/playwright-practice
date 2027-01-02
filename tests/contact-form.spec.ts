@@ -32,6 +32,7 @@ test('Fill the contact form and validate empty firstname error', async({ homePag
     const contactObj =  createContact({ firstName: '' });
 
     await homePage.goto();
+    await expect(headerPage.contactButton).toBeVisible();
     const userCheck = page.waitForRequest('**/users/me');
     await headerPage.clickContact();
     await expect(contactPage.contactHeading).toBeVisible();
